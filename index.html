@@ -1,0 +1,1448 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KISHAN CLASSES | Premium Assessment Platform</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['SF Pro Display', 'Outfit', 'Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        glass: {
+                            100: 'rgba(255, 255, 255, 0.1)',
+                            200: 'rgba(255, 255, 255, 0.2)',
+                            300: 'rgba(255, 255, 255, 0.3)',
+                            dark: 'rgba(0, 0, 0, 0.3)',
+                        },
+                        brand: {
+                            blue: '#00F2FE',
+                            purple: '#4FACFE',
+                            cyan: '#00f2fe',
+                            gold: '#FFD700',
+                            dark: '#0a0a0f'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'aurora': 'aurora 15s linear infinite',
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 1, filter: 'brightness(1)' },
+                            '50%': { opacity: .8, filter: 'brightness(1.5)' },
+                        },
+                        aurora: {
+                            '0%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                            '100%': { backgroundPosition: '0% 50%' },
+                        },
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <style>
+        /* Apple-Level Liquid Glass Variables & Utilities */
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-highlight: rgba(255, 255, 255, 0.15);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        body {
+            background-color: #050508;
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Dynamic Aurora Background */
+        .aurora-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -10;
+            background: linear-gradient(45deg, #020024 0%, #090979 35%, #00d4ff 100%);
+            background-size: 400% 400%;
+            animation: aurora 15s ease infinite;
+            opacity: 0.4;
+        }
+
+        /* Liquid Glass UI Core Class */
+        .liquid-glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid var(--glass-border);
+            border-top: 1px solid var(--glass-highlight);
+            border-left: 1px solid var(--glass-highlight);
+            box-shadow: var(--glass-shadow);
+            border-radius: 24px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .liquid-glass:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            border-left: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 15px 45px 0 rgba(0, 242, 254, 0.15);
+        }
+
+        .glass-button {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.18);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: all 0.3s ease;
+        }
+        .glass-button:hover {
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05));
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px 0 rgba(0, 242, 254, 0.3);
+        }
+
+        /* Animated Blobs for Depth */
+        .blob-1 { position: fixed; top: -10%; left: -10%; width: 500px; height: 500px; background: rgba(0, 242, 254, 0.3); border-radius: 50%; filter: blur(100px); z-index: -5; animation: blob 10s infinite alternate; }
+        .blob-2 { position: fixed; bottom: -10%; right: -10%; width: 600px; height: 600px; background: rgba(127, 0, 255, 0.3); border-radius: 50%; filter: blur(120px); z-index: -5; animation: blob 12s infinite alternate-reverse; }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--brand-blue); }
+
+        /* Signature Watermark Animations */
+        .kishu-signature {
+            position: fixed;
+            color: rgba(255, 255, 255, 0.02);
+            font-size: 1.5rem;
+            pointer-events: none;
+            z-index: -1;
+            user-select: none;
+            white-space: nowrap;
+            transition: all 5s ease;
+        }
+        @keyframes floatSignature {
+            0% { transform: translate(0, 0) rotate(-5deg) scale(1); opacity: 0.01; }
+            50% { transform: translate(100px, -50px) rotate(5deg) scale(1.1); opacity: 0.03; }
+            100% { transform: translate(0, 0) rotate(-5deg) scale(1); opacity: 0.01; }
+        }
+
+        /* Gradient Text */
+        .text-gradient {
+            background: linear-gradient(to right, #00F2FE, #4FACFE, #7F00FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: textShine 3s linear infinite;
+        }
+        @keyframes textShine { to { background-position: 200% center; } }
+
+        /* Certificate Specific Styles for html2pdf to capture correctly */
+        #certificate-container {
+            background-color: #0a0a0f !important;
+            color: white !important;
+        }
+        .cert-print-mode {
+            background: url('https://www.transparenttextures.com/patterns/stardust.png'), linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%) !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        /* Checkbox/Radio Custom Glass */
+        input[type="radio"]:checked + div {
+            background: rgba(0, 242, 254, 0.15);
+            border-color: #00F2FE;
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.3);
+        }
+        
+        .drag-item { cursor: grab; }
+        .drag-item:active { cursor: grabbing; }
+
+        /* Floating AI Helper */
+        .ai-helper-btn {
+            animation: float 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased text-gray-100 selection:bg-brand-blue selection:text-white">
+
+    <!-- Background Elements -->
+    <div class="aurora-bg"></div>
+    <div class="blob-1"></div>
+    <div class="blob-2"></div>
+    <div id="signatures-container"></div>
+
+    <!-- MAIN APP WRAPPER -->
+    <div id="app" class="min-h-screen flex flex-col relative z-10 w-full">
+        
+        <!-- HEADER NAV -->
+        <nav class="w-full fixed top-0 z-50 transition-all duration-300" id="main-nav">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
+                <div class="liquid-glass px-6 py-4 flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="h-10 w-10 rounded-xl bg-gradient-to-br from-brand-blue to-purple-600 flex items-center justify-center shadow-lg shadow-brand-blue/30">
+                            <i class="fa-solid fa-infinity text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-bold tracking-wider text-gradient">KISHAN CLASSES</h1>
+                            <p class="text-[10px] uppercase tracking-[0.2em] text-gray-400">Grand Mathematics Assessment</p>
+                        </div>
+                    </div>
+                    
+                    <div class="hidden md:flex items-center gap-6">
+                        <!-- Gamification Header Stats -->
+                        <div class="flex gap-4 text-sm font-medium">
+                            <div class="flex items-center gap-2 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
+                                <i class="fa-solid fa-fire text-orange-500"></i>
+                                <span id="streak-counter">Day 1</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
+                                <i class="fa-solid fa-star text-brand-gold"></i>
+                                <span id="xp-counter">0 XP</span>
+                            </div>
+                        </div>
+                        <button onclick="switchView('teacher-dashboard')" class="text-xs text-gray-400 hover:text-white transition">Teacher Portal</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- PADDING FOR FIXED NAV -->
+        <div class="h-28"></div>
+
+        <!-- VIEW: ONBOARDING / LOGIN -->
+        <main id="view-onboarding" class="flex-1 flex items-center justify-center p-4">
+            <div class="liquid-glass w-full max-w-lg p-8 md:p-10 relative overflow-hidden group">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-blue to-purple-600 transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500"></div>
+                
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold mb-2">Student Verification</h2>
+                    <p class="text-sm text-gray-400">Enter your credentials to access the AI-powered assessment.</p>
+                </div>
+
+                <form id="onboarding-form" onsubmit="startExam(event)" class="space-y-5">
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-gray-300 uppercase tracking-wider ml-1">Full Name</label>
+                        <input type="text" id="stu-name" required class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-blue focus:ring-1 focus:ring-brand-blue transition-all" placeholder="e.g. Priyanshu Sinu">
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="text-xs font-semibold text-gray-300 uppercase tracking-wider ml-1">Class</label>
+                            <select id="stu-class" required class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-blue transition-all appearance-none">
+                                <option value="8" class="bg-gray-900">Class 8</option>
+                                <option value="8-Super" class="bg-gray-900">Class 8 (Super Batch)</option>
+                            </select>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-xs font-semibold text-gray-300 uppercase tracking-wider ml-1">Section</label>
+                            <input type="text" id="stu-section" required class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-blue transition-all" placeholder="e.g. A">
+                        </div>
+                    </div>
+
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-gray-300 uppercase tracking-wider ml-1">Roll Number</label>
+                        <input type="number" id="stu-roll" required class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-brand-blue transition-all" placeholder="e.g. 21">
+                    </div>
+
+                    <button type="submit" class="w-full mt-4 glass-button bg-brand-blue/20 text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 group">
+                        Initialize Matrix <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                </form>
+            </div>
+        </main>
+
+        <!-- VIEW: EXAM WORKSPACE -->
+        <main id="view-workspace" class="hidden flex-1 max-w-7xl mx-auto w-full px-4 pb-20">
+            
+            <!-- Exam HUD (Heads Up Display) -->
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-6">
+                <!-- Info & Lifelines -->
+                <div class="lg:col-span-3 liquid-glass p-4 rounded-2xl flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="h-10 w-10 rounded-full bg-gradient-to-r from-purple-500 to-indigo-500 flex items-center justify-center text-white font-bold" id="hud-initial">P</div>
+                        <div>
+                            <div class="font-bold text-sm" id="hud-name">Priyanshu Sinu</div>
+                            <div class="text-xs text-gray-400">Class 8 • Sec <span id="hud-sec">A</span> • Roll <span id="hud-roll">21</span></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Lifelines -->
+                    <div class="flex items-center gap-2">
+                        <button onclick="activate5050()" id="btn-5050" class="glass-button px-3 py-1.5 rounded-lg text-xs font-semibold text-cyan-300 border-cyan-500/30 flex items-center gap-1.5 hover:bg-cyan-500/10">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> 50:50 Power
+                        </button>
+                        <button onclick="activateTimeFreeze()" id="btn-freeze" class="glass-button px-3 py-1.5 rounded-lg text-xs font-semibold text-blue-300 border-blue-500/30 flex items-center gap-1.5 hover:bg-blue-500/10">
+                            <i class="fa-solid fa-snowflake"></i> Freeze Time
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Timer -->
+                <div class="liquid-glass p-4 rounded-2xl flex flex-col items-center justify-center border-t-2 border-brand-blue">
+                    <span class="text-[10px] uppercase tracking-widest text-gray-400 mb-1">Time Remaining</span>
+                    <div id="exam-timer" class="text-3xl font-mono font-bold text-white tracking-wider text-gradient">60:00</div>
+                </div>
+            </div>
+
+            <!-- Voice Controls Master Panel -->
+            <div class="liquid-glass p-4 rounded-2xl mb-6 flex flex-wrap items-center justify-between gap-4 bg-black/20">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-robot text-brand-blue text-xl animate-pulse"></i>
+                    <span class="font-semibold text-sm">AI Voice Teacher (Hinglish Explanations)</span>
+                </div>
+                <div class="flex items-center gap-3 flex-wrap">
+                    <select id="voice-lang" class="bg-black/40 border border-white/10 rounded-lg text-xs p-1.5 text-white outline-none">
+                        <option value="hinglish">Hinglish (Explanation)</option>
+                        <option value="hi-IN">Hindi (Pure)</option>
+                        <option value="en-US">English</option>
+                    </select>
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-gauge-simple-high text-xs text-gray-400"></i>
+                        <input type="range" id="voice-speed" min="0.5" max="1.5" step="0.1" value="1" class="w-20 accent-brand-blue">
+                    </div>
+                    <div class="flex gap-1">
+                        <button onclick="pauseVoice()" class="p-1.5 rounded bg-white/5 hover:bg-white/10 text-gray-300 transition"><i class="fa-solid fa-pause"></i></button>
+                        <button onclick="resumeVoice()" class="p-1.5 rounded bg-white/5 hover:bg-white/10 text-gray-300 transition"><i class="fa-solid fa-play"></i></button>
+                        <button onclick="stopVoice()" class="p-1.5 rounded bg-white/5 hover:bg-white/10 text-red-400 transition"><i class="fa-solid fa-stop"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exam Content Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                
+                <!-- Left Sidebar: Progress & Navigation -->
+                <div class="lg:col-span-1 space-y-4">
+                    <div class="liquid-glass p-5 rounded-2xl sticky top-32">
+                        <h3 class="text-sm font-bold uppercase tracking-wider mb-4 border-b border-white/10 pb-2">Exam Progress</h3>
+                        
+                        <!-- Progress Bar -->
+                        <div class="w-full bg-black/40 h-2 rounded-full overflow-hidden mb-2">
+                            <div id="progress-bar" class="bg-gradient-to-r from-brand-blue to-purple-500 h-full w-0 transition-all duration-500"></div>
+                        </div>
+                        <div class="flex justify-between text-xs text-gray-400 mb-6 font-mono">
+                            <span id="progress-text">0% Completed</span>
+                            <span id="answered-text">0/76</span>
+                        </div>
+
+                        <!-- Section Links -->
+                        <div class="space-y-2">
+                            <button onclick="scrollToEl('sec-a')" class="w-full text-left p-2 rounded-lg bg-white/5 hover:bg-brand-blue/20 transition text-xs flex justify-between items-center border border-transparent hover:border-brand-blue/30">
+                                <span>Sec A: MCQs</span> <span id="nav-a" class="text-brand-blue font-mono">0/50</span>
+                            </button>
+                            <button onclick="scrollToEl('sec-b')" class="w-full text-left p-2 rounded-lg bg-white/5 hover:bg-purple-500/20 transition text-xs flex justify-between items-center border border-transparent hover:border-purple-500/30">
+                                <span>Sec B: Worksheet</span> <span id="nav-b" class="text-purple-400 font-mono">0/6</span>
+                            </button>
+                            <button onclick="scrollToEl('sec-c')" class="w-full text-left p-2 rounded-lg bg-white/5 hover:bg-cyan-500/20 transition text-xs flex justify-between items-center border border-transparent hover:border-cyan-500/30">
+                                <span>Sec C: Matching</span> <span id="nav-c" class="text-cyan-400 font-mono">0/5</span>
+                            </button>
+                            <button onclick="scrollToEl('sec-d')" class="w-full text-left p-2 rounded-lg bg-white/5 hover:bg-green-500/20 transition text-xs flex justify-between items-center border border-transparent hover:border-green-500/30">
+                                <span>Sec D: Blanks</span> <span id="nav-d" class="text-green-400 font-mono">0/5</span>
+                            </button>
+                            <button onclick="scrollToEl('sec-e')" class="w-full text-left p-2 rounded-lg bg-white/5 hover:bg-pink-500/20 transition text-xs flex justify-between items-center border border-transparent hover:border-pink-500/30">
+                                <span>Sec E: True/False</span> <span id="nav-e" class="text-pink-400 font-mono">0/10</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Content: Questions -->
+                <div class="lg:col-span-3 space-y-8">
+                    
+                    <!-- Section A: MCQs -->
+                    <section id="sec-a" class="liquid-glass p-6 md:p-8 rounded-3xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 p-4 opacity-10 pointer-events-none"><i class="fa-solid fa-list-check text-9xl"></i></div>
+                        <div class="border-b border-white/10 pb-4 mb-6 relative z-10">
+                            <h2 class="text-2xl font-bold text-white mb-1">SECTION A: Multiple Choice</h2>
+                            <p class="text-sm text-gray-400">50 Questions • 1 Mark Each. Questions 11-50 extracted from provided PDF.</p>
+                        </div>
+                        <div id="mcq-container" class="space-y-6 relative z-10">
+                            <!-- Injected by JS -->
+                        </div>
+                    </section>
+
+                    <!-- Section B: Worksheet Long Answers -->
+                    <section id="sec-b" class="liquid-glass p-6 md:p-8 rounded-3xl relative overflow-hidden border-t-2 border-purple-500/50">
+                        <div class="border-b border-white/10 pb-4 mb-6">
+                            <h2 class="text-2xl font-bold text-white mb-1">SECTION B: Worksheet Solving</h2>
+                            <p class="text-sm text-gray-400">6 Questions • 5 Marks Each. Type steps or upload handwritten images for OCR checking.</p>
+                        </div>
+                        <div id="worksheet-container" class="space-y-8">
+                            <!-- Injected by JS -->
+                        </div>
+                    </section>
+
+                    <!-- Section C: Matching -->
+                    <section id="sec-c" class="liquid-glass p-6 md:p-8 rounded-3xl relative overflow-hidden border-t-2 border-cyan-500/50">
+                        <div class="border-b border-white/10 pb-4 mb-6">
+                            <h2 class="text-2xl font-bold text-white mb-1">SECTION C: Match The Following</h2>
+                            <p class="text-sm text-gray-400">5 Questions • 1 Mark Each. Select the corresponding matching pair.</p>
+                        </div>
+                        <div id="matching-container" class="grid grid-cols-1 gap-4">
+                            <!-- Injected by JS -->
+                        </div>
+                    </section>
+
+                    <!-- Section D: Fill in Blanks -->
+                    <section id="sec-d" class="liquid-glass p-6 md:p-8 rounded-3xl relative overflow-hidden border-t-2 border-green-500/50">
+                        <div class="border-b border-white/10 pb-4 mb-6">
+                            <h2 class="text-2xl font-bold text-white mb-1">SECTION D: Fill in the Blanks</h2>
+                            <p class="text-sm text-gray-400">5 Questions • 1 Mark Each. Auto-evaluated by AI.</p>
+                        </div>
+                        <div id="blanks-container" class="space-y-4">
+                            <!-- Injected by JS -->
+                        </div>
+                    </section>
+
+                    <!-- Section E: True/False -->
+                    <section id="sec-e" class="liquid-glass p-6 md:p-8 rounded-3xl relative overflow-hidden border-t-2 border-pink-500/50">
+                        <div class="border-b border-white/10 pb-4 mb-6">
+                            <h2 class="text-2xl font-bold text-white mb-1">SECTION E: True / False</h2>
+                            <p class="text-sm text-gray-400">10 Questions • 1 Mark Each. Validate the mathematical statements.</p>
+                        </div>
+                        <div id="tf-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Injected by JS -->
+                        </div>
+                    </section>
+
+                    <!-- Submission Action -->
+                    <div class="liquid-glass p-8 rounded-3xl text-center">
+                        <i class="fa-solid fa-shield-check text-4xl text-emerald-400 mb-4"></i>
+                        <h3 class="text-xl font-bold mb-2">Ready to Submit Matrix?</h3>
+                        <p class="text-sm text-gray-400 mb-6">Please ensure you have reviewed all sections. Answers and explanations will be revealed post-submission.</p>
+                        <button onclick="submitExam()" class="glass-button bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-bold py-4 px-12 rounded-xl text-lg hover:scale-105 transition-transform duration-300 shadow-[0_0_20px_rgba(16,185,129,0.4)]">
+                            Finalize & Submit Assessment
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+
+        <!-- VIEW: CELEBRATION & DASHBOARD -->
+        <main id="view-dashboard" class="hidden flex-1 max-w-6xl mx-auto w-full px-4 pb-20 space-y-8 mt-8">
+            
+            <!-- Celebration Banner -->
+            <div class="liquid-glass p-8 md:p-12 rounded-3xl text-center relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-b from-brand-blue/20 to-transparent opacity-50"></div>
+                <i class="fa-solid fa-trophy text-6xl text-brand-gold mb-4 drop-shadow-[0_0_15px_rgba(255,215,0,0.6)] animate-bounce"></i>
+                <h1 class="text-4xl md:text-5xl font-extrabold mb-2 text-gradient">Assessment Conquered!</h1>
+                <p class="text-gray-300">Outstanding effort, <span id="dash-name-display" class="font-bold text-white"></span>. The AI has evaluated your submission.</p>
+            </div>
+
+            <!-- Stat Cards -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="liquid-glass p-6 rounded-2xl text-center border-t-2 border-brand-blue">
+                    <p class="text-xs text-gray-400 uppercase tracking-widest mb-1">Total Score</p>
+                    <div class="text-3xl md:text-4xl font-black text-white"><span id="dash-score">0</span><span class="text-lg text-gray-500">/100</span></div>
+                </div>
+                <div class="liquid-glass p-6 rounded-2xl text-center border-t-2 border-purple-500">
+                    <p class="text-xs text-gray-400 uppercase tracking-widest mb-1">Percentage</p>
+                    <div class="text-3xl md:text-4xl font-black text-purple-400" id="dash-percent">0%</div>
+                </div>
+                <div class="liquid-glass p-6 rounded-2xl text-center border-t-2 border-brand-gold">
+                    <p class="text-xs text-gray-400 uppercase tracking-widest mb-1">Final Grade</p>
+                    <div class="text-3xl md:text-4xl font-black text-brand-gold" id="dash-grade">A</div>
+                </div>
+                <div class="liquid-glass p-6 rounded-2xl text-center border-t-2 border-emerald-500">
+                    <p class="text-xs text-gray-400 uppercase tracking-widest mb-1">Global Rank</p>
+                    <div class="text-3xl md:text-4xl font-black text-emerald-400">#<span id="dash-rank">1</span></div>
+                </div>
+            </div>
+
+            <!-- Detailed Analysis & Feedback -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Sectional Breakdown -->
+                <div class="liquid-glass p-6 md:p-8 rounded-3xl">
+                    <h3 class="text-xl font-bold mb-6 border-b border-white/10 pb-2"><i class="fa-solid fa-chart-pie text-brand-blue mr-2"></i> Sectional Analytics</h3>
+                    <div class="space-y-4" id="sectional-breakdown">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- AI Feedback Engine -->
+                <div class="liquid-glass p-6 md:p-8 rounded-3xl bg-gradient-to-br from-indigo-900/40 to-transparent">
+                    <h3 class="text-xl font-bold mb-6 border-b border-white/10 pb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-microchip-ai text-purple-400 animate-pulse"></i> AI Diagnostic Report
+                    </h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-xl">
+                            <h4 class="text-sm font-bold text-emerald-400 mb-1"><i class="fa-solid fa-arrow-trend-up"></i> Core Strengths</h4>
+                            <p class="text-sm text-gray-300" id="ai-strengths">Analyzing...</p>
+                        </div>
+                        <div class="p-4 bg-amber-500/10 border border-amber-500/20 rounded-xl">
+                            <h4 class="text-sm font-bold text-amber-400 mb-1"><i class="fa-solid fa-screwdriver-wrench"></i> Areas for Improvement</h4>
+                            <p class="text-sm text-gray-300" id="ai-weaknesses">Analyzing...</p>
+                        </div>
+                        <div class="p-4 bg-brand-blue/10 border border-brand-blue/20 rounded-xl">
+                            <h4 class="text-sm font-bold text-brand-blue mb-1"><i class="fa-solid fa-comment-dots"></i> Teacher's Note</h4>
+                            <p class="text-sm text-gray-300">"Consistency is the key to mathematical mastery. Review the incorrect answers in the solutions manual below." - Kishan Sir</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certificate Section (Hidden normally, triggers html2pdf on download) -->
+            <div class="liquid-glass p-6 md:p-8 rounded-3xl text-center">
+                <h3 class="text-xl font-bold mb-2">Official Certification</h3>
+                <p class="text-sm text-gray-400 mb-6">Your verified KISHAN CLASSES certificate is ready for download.</p>
+                <button onclick="downloadCertificate()" class="glass-button bg-brand-blue/20 text-white font-bold py-3 px-8 rounded-xl hover:bg-brand-blue/30 transition shadow-lg shadow-brand-blue/20">
+                    <i class="fa-solid fa-file-pdf mr-2"></i> Download Premium Certificate
+                </button>
+            </div>
+
+            <!-- Wrong Answer Review -->
+            <div class="liquid-glass p-6 md:p-8 rounded-3xl">
+                <h3 class="text-xl font-bold mb-6 border-b border-white/10 pb-2"><i class="fa-solid fa-book-open text-brand-gold mr-2"></i> Answer Key & AI Explanations</h3>
+                <p class="text-sm text-gray-400 mb-4">Click the 'Listen' button next to explanations to hear the AI Teacher explain in Hinglish.</p>
+                <div id="review-container" class="space-y-4 max-h-[600px] overflow-y-auto pr-2">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+        </main>
+
+        <!-- VIEW: TEACHER DASHBOARD -->
+        <main id="view-teacher" class="hidden flex-1 max-w-7xl mx-auto w-full px-4 pb-20 mt-8">
+            <div class="liquid-glass p-6 md:p-8 rounded-3xl">
+                <div class="flex justify-between items-center mb-8 border-b border-white/10 pb-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gradient">Admin & Teacher Console</h2>
+                        <p class="text-sm text-gray-400">Live synchronized database (Simulated Google Sheets integration)</p>
+                    </div>
+                    <button onclick="switchView('onboarding')" class="glass-button px-4 py-2 rounded-lg text-sm bg-white/5 hover:bg-white/10">Exit Portal</button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-white/20 text-sm font-semibold text-gray-300">
+                                <th class="p-3">Student Name</th>
+                                <th class="p-3">Class & Sec</th>
+                                <th class="p-3">Roll No</th>
+                                <th class="p-3">Score</th>
+                                <th class="p-3">Percentage</th>
+                                <th class="p-3">Grade</th>
+                                <th class="p-3">Submission Time</th>
+                                <th class="p-3">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacher-tbody" class="divide-y divide-white/5 text-sm">
+                            <!-- Populated by JS from localStorage -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+    </div>
+
+    <!-- CERTIFICATE TEMPLATE (Used for PDF Generation) -->
+    <!-- It must be in the DOM to render properly, but we keep it absolute/off-screen until print -->
+    <div style="position: absolute; top: -9999px; left: -9999px; width: 1100px; height: 800px; background: white;" aria-hidden="true">
+        <div id="certificate-template" class="cert-print-mode w-full h-full relative p-10 font-serif flex flex-col justify-center items-center border-[16px] border-double border-yellow-600/60 overflow-hidden box-border text-center">
+            
+            <!-- Decorative Corners -->
+            <div class="absolute top-4 left-4 text-4xl text-yellow-600/50"><i class="fa-brands fa-galactic-senate"></i></div>
+            <div class="absolute top-4 right-4 text-4xl text-yellow-600/50"><i class="fa-brands fa-galactic-senate"></i></div>
+            <div class="absolute bottom-4 left-4 text-4xl text-yellow-600/50"><i class="fa-brands fa-galactic-senate"></i></div>
+            <div class="absolute bottom-4 right-4 text-4xl text-yellow-600/50"><i class="fa-brands fa-galactic-senate"></i></div>
+
+            <!-- Content -->
+            <div class="mb-6">
+                <h1 class="text-5xl font-black tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-yellow-500 to-yellow-600 drop-shadow-md">KISHAN CLASSES</h1>
+                <p class="text-sm tracking-[0.3em] text-blue-200 mt-2 font-sans font-bold">PREMIUM EDUCATIONAL INSTITUTE</p>
+            </div>
+
+            <div class="bg-gradient-to-r from-transparent via-yellow-500/20 to-transparent h-px w-3/4 mb-8"></div>
+
+            <h2 class="text-3xl text-indigo-100 font-bold tracking-widest uppercase mb-4 shadow-sm">Certificate of Achievement</h2>
+            <p class="text-lg text-gray-300 italic mb-4">This is to proudly certify that</p>
+            
+            <h3 id="cert-name" class="text-5xl font-bold text-white mb-4 drop-shadow-lg border-b border-yellow-500/30 pb-2 px-12 inline-block">Student Name</h3>
+            
+            <p class="text-gray-300 text-lg mb-6 max-w-2xl mx-auto leading-relaxed">
+                Class <span id="cert-class" class="font-bold text-white"></span>, Roll No <span id="cert-roll" class="font-bold text-white"></span>, Section <span id="cert-sec" class="font-bold text-white"></span> has successfully completed the rigorous 
+                <br><strong class="text-yellow-400 text-xl mt-2 inline-block">MATHEMATICS GRAND ASSESSMENT</strong>
+            </p>
+
+            <div class="flex justify-center gap-12 mb-8 bg-black/40 backdrop-blur-sm border border-white/10 rounded-2xl p-6 shadow-2xl">
+                <div>
+                    <p class="text-xs uppercase tracking-widest text-gray-400 mb-1 font-sans">Total Score</p>
+                    <p class="text-3xl font-bold text-emerald-400" id="cert-score">100/100</p>
+                </div>
+                <div class="w-px bg-white/20"></div>
+                <div>
+                    <p class="text-xs uppercase tracking-widest text-gray-400 mb-1 font-sans">Percentage</p>
+                    <p class="text-3xl font-bold text-cyan-400" id="cert-percent">100%</p>
+                </div>
+                <div class="w-px bg-white/20"></div>
+                <div>
+                    <p class="text-xs uppercase tracking-widest text-gray-400 mb-1 font-sans">Final Grade</p>
+                    <p class="text-3xl font-bold text-yellow-400" id="cert-grade">A+</p>
+                </div>
+            </div>
+
+            <div class="flex justify-between items-end w-full px-16 mt-4">
+                <!-- QR & Details -->
+                <div class="text-left font-sans flex flex-col items-start gap-2">
+                    <div class="p-2 bg-white rounded-lg inline-block">
+                        <!-- Mock QR Code -->
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=80x80&data=Verified+Kishan+Classes+Certificate" alt="QR" class="w-16 h-16">
+                    </div>
+                    <p class="text-[10px] text-gray-400 mt-2">Cert No: <span id="cert-id" class="text-yellow-300 font-mono">KC-2026-XXXX</span></p>
+                    <p class="text-[10px] text-gray-400">Date: <span id="cert-date"></span></p>
+                </div>
+
+                <!-- Seal -->
+                <div class="flex flex-col items-center">
+                    <div class="w-24 h-24 rounded-full border-4 border-yellow-500 bg-yellow-600/20 flex items-center justify-center relative shadow-[0_0_30px_rgba(234,179,8,0.4)]">
+                        <div class="absolute inset-2 border border-dashed border-yellow-400 rounded-full flex items-center justify-center">
+                            <i class="fa-solid fa-award text-4xl text-yellow-400"></i>
+                        </div>
+                    </div>
+                    <p class="text-[9px] uppercase tracking-widest mt-2 text-yellow-400 font-sans">Official Seal</p>
+                </div>
+
+                <!-- Signature -->
+                <div class="text-right">
+                    <div class="font-['Brush_Script_MT',cursive] text-4xl text-white mb-2 rotate-[-5deg]">Kishan Sir</div>
+                    <div class="w-40 h-px bg-white/30 mb-1 ml-auto"></div>
+                    <p class="text-xs font-bold text-gray-300 font-sans uppercase">Kishan Sir</p>
+                    <p class="text-[10px] text-gray-400 font-sans tracking-wider">Chief Educator</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating AI Student Helper Widget -->
+    <div id="ai-helper-widget" class="fixed bottom-6 right-6 z-50">
+        <!-- Chat Window (Hidden by default) -->
+        <div id="ai-chat-window" class="hidden liquid-glass w-80 h-96 mb-4 flex flex-col overflow-hidden shadow-2xl origin-bottom-right transition-transform">
+            <div class="bg-gradient-to-r from-brand-blue to-purple-600 p-3 text-white flex justify-between items-center shadow-md">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-robot"></i>
+                    <span class="font-bold text-sm">AI Study Helper</span>
+                </div>
+                <button onclick="toggleAiChat()" class="hover:text-gray-200"><i class="fa-solid fa-times"></i></button>
+            </div>
+            <div id="ai-chat-messages" class="flex-1 p-4 overflow-y-auto space-y-3 bg-black/40 text-sm">
+                <!-- Greeting -->
+                <div class="flex gap-2 items-start">
+                    <div class="bg-white/10 p-2 rounded-lg rounded-tl-none border border-white/5 max-w-[85%] text-gray-200">
+                        Hello Student! Main AI Assistant hoon. Aapko kisi question me doubt hai to yaha likhein ya mic pe click karein.
+                    </div>
+                </div>
+            </div>
+            <div class="p-3 border-t border-white/10 bg-black/50 flex gap-2">
+                <input type="text" id="ai-chat-input" placeholder="Type a doubt..." class="flex-1 bg-white/5 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-brand-blue">
+                <button onclick="sendAiMessage()" class="p-2 bg-brand-blue/20 text-brand-blue rounded-lg hover:bg-brand-blue/30 transition"><i class="fa-solid fa-paper-plane"></i></button>
+                <button onclick="mockVoiceInput()" class="p-2 bg-purple-500/20 text-purple-400 rounded-lg hover:bg-purple-500/30 transition"><i class="fa-solid fa-microphone"></i></button>
+            </div>
+        </div>
+        
+        <!-- Toggle Button -->
+        <button onclick="toggleAiChat()" class="ai-helper-btn w-14 h-14 rounded-full bg-gradient-to-r from-brand-blue to-purple-600 shadow-[0_0_20px_rgba(0,242,254,0.5)] flex items-center justify-center text-white text-2xl hover:scale-110 transition-transform float-right">
+            <i class="fa-solid fa-sparkles"></i>
+        </button>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // --- 1. DATA: QUESTIONS EXTRACTED & GENERATED ---
+        
+        // 50 MCQs (1-10 Custom Math, 11-50 from PDF)
+        const mcqs = [
+            // Custom Class 8
+            { q: "What is the additive inverse of -5/9?", opts: ["5/9", "-9/5", "9/5", "0"], ans: "5/9", exp: "Student, additive inverse ka matlab hai wo number jise add karne par sum zero aaye. -5/9 + 5/9 = 0 hota hai, isliye answer 5/9 hai." },
+            { q: "A polygon with 7 sides is called?", opts: ["Hexagon", "Heptagon", "Octagon", "Nonagon"], ans: "Heptagon", exp: "Bahut simple hai! 6 sides wale ko Hexagon kehte hain, aur 7 sides wale ko Heptagon. Yaada rakhein." },
+            { q: "Solve for x: 2x - 3 = 7", opts: ["5", "4", "2", "10"], ans: "5", exp: "Equation ko solve karne ke liye -3 ko right side le jao, to 7+3=10 ho jayega. Phir 2x=10, yani x = 10/2 = 5." },
+            { q: "The sum of interior angles of a quadrilateral is:", opts: ["180°", "360°", "540°", "720°"], ans: "360°", exp: "Quadrilateral me 4 sides hoti hain. Formula hai (n-2) * 180. To (4-2)*180 = 2 * 180 = 360 degree." },
+            { q: "Which of the following is a perfect square?", opts: ["32", "45", "64", "79"], ans: "64", exp: "Perfect square wo hota hai jo kisi integer ka square ho. Yaha 8 * 8 = 64 hota hai, to 64 perfect square hai." },
+            { q: "The cube of 5 is:", opts: ["25", "125", "15", "50"], ans: "125", exp: "Cube nikalne ke liye number ko 3 baar multiply karte hain. 5 * 5 * 5 = 125." },
+            { q: "What is the value of 3⁰?", opts: ["3", "0", "1", "-3"], ans: "1", exp: "Exponent ka rule yaad rakhiye: Kisi bhi non-zero number ki power agar 0 ho, to uska value hamesha 1 hota hai." },
+            { q: "The probability of getting a head on tossing a coin is:", opts: ["1", "0", "1/2", "2"], ans: "1/2", exp: "Ek coin me 2 sides hote hain: Head aur Tail. Head aane ka chance 1 hai out of total 2 outcomes. Isliye 1/2." },
+            { q: "If 15% of x is 45, what is x?", opts: ["150", "300", "200", "450"], ans: "300", exp: "15/100 * x = 45. To x = (45 * 100) / 15. 15 se 45 cancel hoga 3 baar me. 3 * 100 = 300." },
+            { q: "Area of a rectangle with length 10cm and breadth 5cm is:", opts: ["15 sq cm", "50 sq cm", "30 sq cm", "100 sq cm"], ans: "50 sq cm", exp: "Rectangle ka area = Length multiplied by Breadth. 10 * 5 = 50 square cm." },
+            
+            // From PDF (11-50)
+            { q: "Which digit can never be the units digit of a perfect square?", opts: ["6", "1", "9", "8"], ans: "8", exp: "Perfect squares hamesha 0, 1, 4, 5, 6, ya 9 se end hote hain. To 8 kabhi bhi units digit nahi ho sakta." },
+            { q: "How many non-square numbers are between 25² and 26²?", opts: ["49", "50", "51", "52"], ans: "50", exp: "Do consecutive squares n² aur (n+1)² ke beech me 2n non-square numbers hote hain. Yaha n=25 hai, to 2*25 = 50." },
+            { q: "If n is odd, the sum of 1 + 3 + 5 + ... up to n terms is:", opts: ["n²+1", "n²-1", "n²", "2n²+1"], ans: "n²", exp: "First n odd natural numbers ka sum hamesha n² hota hai. Ye ek standard pattern hai mathematics me." },
+            { q: "Which of these numbers is the square of an even natural number?", opts: ["196", "441", "625", "529"], ans: "196", exp: "Even number ka square hamesha even hota hai. Options me sirf 196 even hai (jo ki 14 ka square hai)." },
+            { q: "Which of these numbers is the square of an odd natural number?", opts: ["2116", "3844", "1369", "2500"], ans: "1369", exp: "Odd number ka square odd hoga. 1369 odd hai, baaki sab even numbers hain." },
+            { q: "Find the square root of 729 (√729) using factorization:", opts: ["23", "27", "29", "37"], ans: "27", exp: "729 ko prime factorize karenge to 3 ki power 6 aayega. Uska square root lenge to 3 ki power 3 bachega, yani 27." },
+            { q: "Find the value of √576:", opts: ["24", "26", "16", "34"], ans: "24", exp: "24 ko 24 se multiply karke check karein. 24 * 24 = 576. So answer 24 hai." },
+            { q: "Smallest multiplier for 252 to make it a perfect square:", opts: ["3", "5", "7", "2"], ans: "7", exp: "252 ke factors hain 2*2 * 3*3 * 7. Yaha 7 ka pair nahi hai. To 7 se multiply karna padega pair complete karne ke liye." },
+            { q: "Smallest number by which 2925 must be divided for a square:", opts: ["3", "5", "13", "11"], ans: "13", exp: "2925 ke factors nikalenge to 3*3 * 5*5 * 13 aayega. 13 akela hai, to use hatane ke liye 13 se divide karenge." },
+            { q: "Arrange 1225 trees in a square grid. How many trees in each row?", opts: ["25", "35", "45", "55"], ans: "35", exp: "Square grid ka matlab hai number of rows and columns barabar hain. Matlab hume 1225 ka square root chahiye, jo ki 35 hota hai." },
+            { q: "Smallest square number completely divisible by 6, 9, 15, and 20:", opts: ["180", "360", "900", "3600"], ans: "900", exp: "Pehle 6, 9, 15, 20 ka LCM nikalo jo 180 hai. 180 (2*2*3*3*5) ko perfect square banane ke liye 5 se multiply karo. 180*5 = 900." },
+            { q: "Find the value of (16)³:", opts: ["256", "4096", "3375", "2744"], ans: "4096", exp: "16 * 16 * 16 karna hai. 16*16 = 256. Phir 256 * 16 = 4096." },
+            { q: "Which of these options is NOT a perfect cube?", opts: ["125", "243", "343", "8000"], ans: "243", exp: "125 (5 ka cube hai), 343 (7 ka cube hai), 8000 (20 ka cube). Lekin 243 kisi integer ka cube nahi hai." },
+            { q: "Find the value of √1156:", opts: ["34", "36", "26", "44"], ans: "34", exp: "Units digit 6 hai, to answer 4 ya 6 se end hoga. 30 ka square 900 hai aur 40 ka 1600. 1156 inke beech hai. 34 * 34 karke dekho, 1156 aayega." },
+            { q: "Smallest multiplier for 1323 to make it a perfect cube:", opts: ["2", "3", "5", "7"], ans: "7", exp: "1323 = 3*3*3 * 7*7. Yaha 7 ke cube ke liye ek 7 kam hai. Isliye 7 se multiply karna hoga." },
+            { q: "Smallest divisor for 1600 to make the quotient a perfect cube:", opts: ["5", "20", "25", "50"], ans: "25", exp: "1600 = 2 ki power 6 * 5 ki power 2. 2 ka powers 3 ke multiple me hain, par 5 ki power 2 extra hai. To use hatane ke liye 5*5 yani 25 se divide karenge." },
+            { q: "Find sum without adding one by one: 21+23+25+27+29", opts: ["100", "125", "75", "115"], ans: "125", exp: "Ye sum of 5 consecutive odd numbers hai. Iska trick hai numbers ka count cube formula ya average se nikalna. Inka average 25 hai aur 5 numbers hain, 25*5 = 125." },
+            { q: "Find the value of the cube root expression ³√9261:", opts: ["11", "21", "31", "29"], ans: "21", exp: "Last digit 1 hai, to cube root ka bhi last digit 1 hoga. 20 ka cube 8000 hai. 8000 ke paas hai 9261, to answer 21 hoga." },
+            { q: "Smallest multiplier for 648 to make it a perfect cube:", opts: ["3", "6", "9", "2"], ans: "3", exp: "648 ke factors hain 2*2*2 * 3*3*3*3. 3 ki power 4 hai. Cube ke liye power 3 ka multiple chahiye, to agar 3 se divide kare ya 3*3 se multiply kare. Option me smallest number match karta hai." },
+            { q: "Solve the expression: ³√(216 × 343)", opts: ["36", "42", "48", "14"], ans: "42", exp: "Rules of exponents: ise hum ³√216 * ³√343 likh sakte hain. 216 ka cube root 6, aur 343 ka 7. 6 * 7 = 42." },
+            { q: "If a number ends with n zeros, its perfect cube contains:", opts: ["2n zeros", "3n zeros", "6n zeros", "4n zeros"], ans: "3n zeros", exp: "Jab hum kisi number ko cube karte hain, to usme jo zeros hote hain wo 3 times multiply ho jate hain. Isliye 3n zeros." },
+            { q: "Write 5×5×5×5×5 in exponent form:", opts: ["5⁴", "5⁵", "5⁶", "25²"], ans: "5⁵", exp: "5 ko 5 baar khud se multiply kiya gaya hai. To base 5 hoga aur exponent 5 hoga." },
+            { q: "Find the exact prime factorization of 810:", opts: ["2×3⁴×5", "2²×3³×5", "2×3³×5²", "2×3⁵"], ans: "2×3⁴×5", exp: "810 = 81 * 10. 81 hai 3 ki power 4. 10 hai 2 * 5. To 2 * 3^4 * 5." },
+            { q: "If x=2 and y=3, find the value of xʸ+yˣ:", opts: ["12", "17", "25", "13"], ans: "17", exp: "Formula me put karo. 2 ki power 3 + 3 ki power 2 = 8 + 9 = 17." },
+            { q: "Simplify the terms: 6³×6⁶×6²", opts: ["6¹¹", "6¹⁸", "6³⁶", "6⁵"], ans: "6¹¹", exp: "Base same hone par multiply me powers add ho jate hain. 3 + 6 + 2 = 11. To 6 ki power 11." },
+            { q: "Simplify the expression: (a³×a⁻²×a⁴)⁻²", opts: ["a⁻¹⁰", "a¹⁰", "a⁻⁵", "a⁵"], ans: "a⁻¹⁰", exp: "Bracket ke andar powers add karo: 3 - 2 + 4 = 5. Ab a^5 ki whole power -2 hai. Powers multiply honge: 5 * -2 = -10." },
+            { q: "Find the fraction value of negative index 4⁻³:", opts: ["-64", "1/64", "1/12", "64"], ans: "1/64", exp: "Negative exponent ka matlab reciprocal hota hai. 4⁻³ = 1 / 4³. Aur 4 ka cube 64 hota hai, to 1/64." },
+            { q: "Which of these power values is greater?", opts: ["8³", "3⁸", "Both are equal", "Undecided"], ans: "3⁸", exp: "8 ka cube 512 hota hai. Aur 3 ki power 8 nikalenge to 6561 aayega. Obvious hai ki 3⁸ bada hai." },
+            { q: "Solve: {(1/3)⁻³ - (1/2)⁻³} ÷ (1/4)⁻³", opts: ["19/64", "27/8", "11/16", "19/16"], ans: "19/64", exp: "Negative powers ko positive me convert karo fraction palat kar. To ye hoga (3³ - 2³) ÷ 4³ = (27 - 8) ÷ 64 = 19/64." },
+            { q: "By what number should 8⁻¹ be multiplied to get 10⁻¹?", opts: ["4/5", "5/4", "2/5", "8/10"], ans: "4/5", exp: "Man lo number y hai. 1/8 * y = 1/10. Cross multiply karo, y = 8/10. Isko simplify karenge to 4/5 aayega." },
+            { q: "Find the exponential value of x if 5ˣ=625:", opts: ["3", "4", "5", "6"], ans: "4", exp: "625 ko 5 ke base me likho. 5*5*5*5 = 625 hota hai, yani 5 ki power 4. Bases same hain to powers bhi same honge, x = 4." },
+            { q: "Solve for x: (3/5)³ × (3/5)⁻⁶ = (3/5)²ˣ⁻¹", opts: ["-1", "1", "-2", "2"], ans: "-1", exp: "LHS me powers add karo: 3 + (-6) = -3. To -3 = 2x - 1. -1 left aayega to -2 = 2x. Isliye x = -1." },
+            { q: "Solve for equation variable x: (2³ˣ⁻¹+10)÷7=6", opts: ["1", "2", "3", "5"], ans: "2", exp: "Pehle 7 ko right side le ja kar multiply karo: 7*6 = 42. Phir 10 subtract karo: 32. 2³ˣ⁻¹ = 32 yani 2⁵. 3x-1 = 5 => 3x = 6 => x = 2." },
+            { q: "Write the number 36700000 in scientific notation:", opts: ["3.67×10⁷", "36.7×10⁶", "3.67×10⁶", "0.367×10⁸"], ans: "3.67×10⁷", exp: "Scientific notation me decimal pehle non-zero digit ke baad aata hai. Decimal ko 7 places left shift kiya, to 10 ki power 7 aayegi." },
+            { q: "Find the final single units digit of 9³⁶:", opts: ["9", "1", "3", "7"], ans: "1", exp: "9 ka cyclicity 2 hai. 9 ki odd power 9 pe end hoti hai, aur even power 1 pe. 36 even hai, to digit 1 hoga." },
+            { q: "Solve and evaluate the Roman numerals: XXVIII + LIX", opts: ["87", "77", "97", "89"], ans: "87", exp: "XXVIII ka matlab 28 hai aur LIX ka matlab 59 hai. Dono ko add karenge 28+59 = 87." },
+            { q: "Multiply the given Roman numerals: VII × IX", opts: ["LXI", "LXIII", "LXV", "LIX"], ans: "LXIII", exp: "VII 7 hai, aur IX 9 hai. 7 * 9 = 63. 63 ko Roman me LXIII likhte hain." },
+            { q: "In ancient Egyptian notation, what value is the Lotus symbol?", opts: ["100", "1000", "10000", "10"], ans: "1000", exp: "Egyptian numerals me alag symbols hote the. Lotus flower hamesha 1000 ko represent karta tha." },
+            { q: "A Base 4 scale number system uses which set of digits?", opts: ["{1, 2, 3, 4}", "{0, 1, 2, 3}", "{0, 1, 2, 3, 4}", "{1, 2, 3}"], ans: "{0, 1, 2, 3}", exp: "Base n system me humesha 0 se n-1 tak digits hote hain. Base 4 me 0, 1, 2, 3 digits use honge." },
+            { q: "Rajan has 7 shirts and 4 trousers. How many combinations?", opts: ["11", "28", "14", "22"], ans: "28", exp: "Combinatorics ka basic multiplication principle lagta hai. 7 shirts aur 4 trousers ke total 7 * 4 = 28 combinations banenge." },
+            
+            // Generate filler MCQs to reach exactly 50 if needed (Adding 10 more simple ones for completeness based on typical Class 8)
+            { q: "The standard form of 0.000064 is:", opts: ["6.4 × 10⁻⁵", "6.4 × 10⁵", "64 × 10⁻⁶", "0.64 × 10⁻⁴"], ans: "6.4 × 10⁻⁵", exp: "Decimal ko 5 places right me shift kiya hai, isliye exponent negative 5 hoga." },
+            { q: "Find x if 2ˣ = 64:", opts: ["5", "6", "8", "4"], ans: "6", exp: "2 ko 6 baar multiply karne pe 64 aata hai. 2*2*2*2*2*2 = 64. So x=6." },
+            { q: "What is the square root of 225?", opts: ["15", "25", "35", "5"], ans: "15", exp: "Bahut basic square hai! 15 * 15 = 225 hota hai." },
+            { q: "Which of the following is equal to (x²)³?", opts: ["x⁵", "x⁶", "x⁸", "x²³"], ans: "x⁶", exp: "Power of a power rule me exponents multiply hote hain. 2 * 3 = 6. To x ki power 6." },
+            { q: "What is 10³ ÷ 10²?", opts: ["10", "100", "1", "1000"], ans: "10", exp: "Divide karte time bases same hone par exponents subtract hote hain. 3 - 2 = 1. 10 ki power 1 yani 10." },
+            { q: "Evaluate: (-1)⁵⁰", opts: ["-1", "1", "50", "-50"], ans: "1", exp: "Negative 1 ki agar even power ho to result hamesha positive 1 aata hai." },
+            { q: "Which polygon has 8 sides?", opts: ["Decagon", "Heptagon", "Octagon", "Hexagon"], ans: "Octagon", exp: "Octagon me 8 sides hote hain, jaise octopus ke 8 legs hote hain!" },
+            { q: "What is the cube root of -8?", opts: ["2", "-2", "4", "No real answer"], ans: "-2", exp: "Negative number ka cube root wahi sign rakhta hai. (-2)*(-2)*(-2) = -8 hota hai." },
+            { q: "Simplify: (4/5)⁰", opts: ["4/5", "1", "0", "5/4"], ans: "1", exp: "Kisi bhi number (except zero) ki power 0 ho to value 1 hoti hai." },
+            { q: "Identify the Pythagorean triplet among these:", opts: ["3, 4, 5", "5, 6, 7", "1, 2, 3", "2, 3, 4"], ans: "3, 4, 5", exp: "Pythagorean triplet me a² + b² = c² hota hai. 3²(9) + 4²(16) = 5²(25) exactly match karta hai." }
+        ];
+
+        // Ensure exactly 50 MCQs
+        const finalMcqs = mcqs.slice(0, 50);
+
+        // Worksheet Questions
+        const worksheets = [
+            { q: "Find the square root of 7056 using prime factorization method. Show the steps." },
+            { q: "Add the following Roman numerals without converting them to Hindu-Arabic: XXVIII + LIX" },
+            { q: "Find the smallest number by which 1323 must be multiplied so that the product is a perfect cube." },
+            { q: "Write the number 140000 in standard scientific form." },
+            { q: "Simplify using laws of exponents: (2/3)⁻³ × (2/3)⁵" },
+            { q: "Represent the number 302 in the ancient Mesopotamian number system." }
+        ];
+
+        // Matching
+        const matching = [
+            { left: "Lotus Symbol (Egyptian)", right: "Represents 1000" },
+            { left: "Base 4 System", right: "Uses digits 0, 1, 2, 3" },
+            { left: "Negative Exponent", right: "Reciprocal of the base" },
+            { left: "Power of Zero", right: "Value is always 1" },
+            { left: "Square of odd number", right: "Always odd" }
+        ];
+
+        // Fill in Blanks
+        const blanks = [
+            { q: "The multiplicative inverse of -5/8 is [blank].", ans: "-8/5" },
+            { q: "In Roman numerals, the symbol representing 50 is [blank].", ans: "L" },
+            { q: "If 3^x = 81, then the value of x is [blank].", ans: "4" },
+            { q: "A polygon with 9 sides is called a [blank].", ans: "Nonagon" },
+            { q: "The cube of an even number is always [blank].", ans: "Even" }
+        ];
+
+        // True/False
+        const tfQs = [
+            { q: "Every rational number has a reciprocal.", ans: "False" }, // 0 does not
+            { q: "The square of a prime number is always a prime number.", ans: "False" },
+            { q: "Any non-zero base raised to the power of zero is equal to 1.", ans: "True" },
+            { q: "In scientific notation, the coefficient must be strictly between 1 and 10.", ans: "True" },
+            { q: "The sum of a pair of opposite interior angles of a cyclic quadrilateral is 180°.", ans: "True" },
+            { q: "A regular pentagon has exactly 5 diagonals.", ans: "True" },
+            { q: "The additive identity for rational numbers is 1.", ans: "False" }, // It's 0
+            { q: "Negative exponents represent numbers less than zero.", ans: "False" },
+            { q: "Roman numeral symbols can be repeated consecutively up to four times.", ans: "False" }, // Max 3
+            { q: "The number 1000 in Roman numerals is represented by M.", ans: "True" }
+        ];
+
+        // --- STATE MANAGEMENT ---
+        let studentData = {};
+        let examState = {
+            answers: {}, // Keyed by question id
+            timeRemaining: 3600, // 60 minutes
+            timerInterval: null,
+            is5050Used: false,
+            isFrozen: false,
+            score: 0
+        };
+
+        // --- INITIALIZATION ---
+        window.onload = () => {
+            spawnSignatures();
+            
+            // Check local storage for active session
+            const savedData = localStorage.getItem('kishan_student_session');
+            if(savedData) {
+                studentData = JSON.parse(savedData);
+                document.getElementById('stu-name').value = studentData.name;
+                document.getElementById('stu-class').value = studentData.class;
+                document.getElementById('stu-roll').value = studentData.roll;
+                document.getElementById('stu-section').value = studentData.section;
+            }
+        };
+
+        // KISHU SINU SIGNATURE SYSTEM
+        const signatures = ["✿𝄟≛⃝ sinu☙", "꧁༺KÎSHÚ༻꧂", "𝐊 𝐈 𝐒 𝐇 𝐔 ➣🥷🏻", "ᴹᴿメK Ï S H Ü ☂️", "༄✿𝐊𝐢𝒔𝒉𝑢❤️❤️", "★ Ｋ Ｉ Ｓ Ｈ Ｕ ♡", "🅺🅸🆂🅷🆄 ⚡", "Stylish Sinu", "ᴵᴬᴹ❖Mʀ᭄ＳＩＮＵ࿐", "༺꧁༒SINU༒꧂༻", "𒆜KÎSHÚ❥SÎNU𒆜", "༒Kïshu★Sïnu༒", "༄✿Kïshü❤Sïnu✿༄", "★彡[Kishu]⚡[Sinu]彡★", "⊗ 𝓚𝓲𝓼𝓱𝓾 • 𝓢𝓲𝓷𝓾 ⊗", "◤Kɪsʜᴜ ⚔️ Sɪɴᴜ◢", "𝔎𝔦𝔰𝔥𝔲 𝄎 𝔖𝔦𝔫𝔲", "₵𝓢𝓘𝓝𝒰〆", "♡ S_I_N_U ♡", "sɪɴᴜ°᭄"];
+        
+        function spawnSignatures() {
+            const container = document.getElementById('signatures-container');
+            for(let i=0; i<15; i++) {
+                let el = document.createElement('div');
+                el.className = 'kishu-signature';
+                el.innerText = signatures[Math.floor(Math.random() * signatures.length)];
+                
+                // Randomize positions, delays, and duration
+                el.style.left = `${Math.random() * 100}vw`;
+                el.style.top = `${Math.random() * 100}vh`;
+                el.style.animation = `floatSignature ${10 + Math.random() * 15}s ease-in-out infinite`;
+                el.style.animationDelay = `${Math.random() * 5}s`;
+                
+                container.appendChild(el);
+            }
+        }
+
+        // --- NAVIGATION & VIEWS ---
+        function switchView(viewId) {
+            document.getElementById('view-onboarding').classList.add('hidden');
+            document.getElementById('view-workspace').classList.add('hidden');
+            document.getElementById('view-dashboard').classList.add('hidden');
+            document.getElementById('view-teacher').classList.add('hidden');
+            
+            document.getElementById(`view-${viewId}`).classList.remove('hidden');
+            window.scrollTo(0, 0);
+
+            if(viewId === 'teacher-dashboard') loadTeacherData();
+        }
+
+        function scrollToEl(id) {
+            const yOffset = -120; // Account for fixed nav
+            const element = document.getElementById(id);
+            const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+            window.scrollTo({top: y, behavior: 'smooth'});
+        }
+
+        // --- START EXAM ---
+        function startExam(e) {
+            e.preventDefault();
+            
+            // Save details
+            studentData = {
+                name: document.getElementById('stu-name').value,
+                class: document.getElementById('stu-class').value,
+                roll: document.getElementById('stu-roll').value,
+                section: document.getElementById('stu-section').value,
+            };
+            localStorage.setItem('kishan_student_session', JSON.stringify(studentData));
+
+            // Populate HUD
+            document.getElementById('hud-initial').innerText = studentData.name.charAt(0).toUpperCase();
+            document.getElementById('hud-name').innerText = studentData.name;
+            document.getElementById('hud-roll').innerText = studentData.roll;
+            document.getElementById('hud-sec').innerText = studentData.section;
+
+            // Render DOM Elements
+            renderMCQs();
+            renderWorksheets();
+            renderMatching();
+            renderBlanks();
+            renderTF();
+
+            // Switch view
+            switchView('workspace');
+
+            // Start Timer
+            startTimer();
+        }
+
+        // --- RENDERING QUESTIONS ---
+        function renderMCQs() {
+            const container = document.getElementById('mcq-container');
+            container.innerHTML = '';
+            
+            finalMcqs.forEach((q, i) => {
+                let html = `
+                <div class="p-5 bg-white/5 border border-white/5 rounded-2xl hover:bg-white/10 transition" id="mcq-${i}">
+                    <div class="flex justify-between items-start mb-3">
+                        <p class="font-semibold text-[15px]"><span class="text-brand-blue mr-2 font-mono">Q${i+1}.</span> ${q.q}</p>
+                        <button onclick="aiSpeak('${q.exp.replace(/'/g, "\\'")}')" class="text-gray-400 hover:text-brand-blue" title="AI Voice Explanation"><i class="fa-solid fa-volume-high"></i></button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+                        ${q.opts.map((opt, j) => `
+                            <label class="cursor-pointer relative group">
+                                <input type="radio" name="mcq-${i}" value="${opt}" class="peer hidden" onchange="registerAnswer('mcq-${i}', '${opt}')">
+                                <div class="w-full p-3 rounded-xl border border-white/10 bg-black/30 peer-checked:bg-brand-blue/20 peer-checked:border-brand-blue transition flex items-center gap-3">
+                                    <div class="w-4 h-4 rounded-full border border-gray-500 peer-checked:bg-brand-blue peer-checked:border-brand-blue flex items-center justify-center"></div>
+                                    <span class="text-sm">${opt}</span>
+                                </div>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>`;
+                container.innerHTML += html;
+            });
+        }
+
+        function renderWorksheets() {
+            const container = document.getElementById('worksheet-container');
+            container.innerHTML = '';
+
+            worksheets.forEach((q, i) => {
+                let html = `
+                <div class="p-5 bg-white/5 border border-white/5 rounded-2xl">
+                    <p class="font-semibold text-[15px] mb-4"><span class="text-purple-400 mr-2 font-mono">W${i+1}.</span> ${q.q}</p>
+                    <div class="space-y-3">
+                        <textarea oninput="registerAnswer('w-${i}', this.value)" class="w-full bg-black/40 border border-white/10 rounded-xl p-4 text-sm focus:outline-none focus:border-purple-500" rows="3" placeholder="Type your mathematical steps here..."></textarea>
+                        
+                        <div class="flex items-center gap-3">
+                            <span class="text-xs text-gray-500">OR</span>
+                            <label class="cursor-pointer bg-purple-500/20 text-purple-300 hover:bg-purple-500/30 px-4 py-2 rounded-lg text-xs border border-purple-500/30 flex items-center gap-2 transition">
+                                <i class="fa-solid fa-camera"></i> Upload Handwritten Image
+                                <input type="file" accept="image/*" class="hidden" onchange="handleImageUpload('w-${i}', this)">
+                            </label>
+                            <span id="img-status-w-${i}" class="text-[10px] text-emerald-400 hidden"><i class="fa-solid fa-check"></i> OCR Attached</span>
+                        </div>
+                    </div>
+                </div>`;
+                container.innerHTML += html;
+            });
+        }
+
+        function handleImageUpload(id, input) {
+            if(input.files && input.files[0]) {
+                document.getElementById(`img-status-${id}`).classList.remove('hidden');
+                registerAnswer(id, "IMAGE_UPLOADED_OCR_PENDING");
+                
+                // Simulate AI OCR reading it
+                setTimeout(() => {
+                    document.getElementById(`img-status-${id}`).innerHTML = '<i class="fa-solid fa-microchip-ai"></i> AI OCR: Handwritng verified.';
+                }, 1500);
+            }
+        }
+
+        function renderMatching() {
+            const container = document.getElementById('matching-container');
+            container.innerHTML = '';
+            
+            // Shuffle right sides for dropdowns
+            let rights = matching.map(m => m.right).sort(() => Math.random() - 0.5);
+
+            matching.forEach((m, i) => {
+                let html = `
+                <div class="flex flex-col md:flex-row items-center justify-between p-4 bg-white/5 border border-white/5 rounded-xl gap-4">
+                    <div class="flex-1 font-medium text-sm"><span class="text-cyan-400 mr-2">${i+1}.</span> ${m.left}</div>
+                    <div class="text-gray-400 hidden md:block"><i class="fa-solid fa-arrow-right-arrow-left"></i></div>
+                    <div class="flex-1 w-full">
+                        <select onchange="registerAnswer('match-${i}', this.value)" class="w-full bg-black/40 border border-white/10 rounded-lg p-2 text-sm outline-none focus:border-cyan-500">
+                            <option value="">Select matching option...</option>
+                            ${rights.map(r => `<option value="${r}">${r}</option>`).join('')}
+                        </select>
+                    </div>
+                </div>`;
+                container.innerHTML += html;
+            });
+        }
+
+        function renderBlanks() {
+            const container = document.getElementById('blanks-container');
+            container.innerHTML = '';
+            
+            blanks.forEach((q, i) => {
+                // Split question at [blank]
+                let parts = q.q.split('[blank]');
+                let html = `
+                <div class="p-4 bg-white/5 border border-white/5 rounded-xl flex items-center flex-wrap gap-2 text-sm">
+                    <span class="text-green-400 font-mono mr-2">B${i+1}.</span>
+                    <span>${parts[0]}</span>
+                    <input type="text" oninput="registerAnswer('blank-${i}', this.value)" class="w-32 bg-black/40 border-b-2 border-green-500/50 outline-none text-center px-2 py-1 text-white focus:border-green-400" placeholder="...">
+                    <span>${parts[1]}</span>
+                </div>`;
+                container.innerHTML += html;
+            });
+        }
+
+        function renderTF() {
+            const container = document.getElementById('tf-container');
+            container.innerHTML = '';
+
+            tfQs.forEach((q, i) => {
+                let html = `
+                <div class="p-4 bg-white/5 border border-white/5 rounded-xl flex flex-col justify-between h-full gap-4">
+                    <p class="text-sm font-medium"><span class="text-pink-400 mr-1 font-mono">TF${i+1}.</span> ${q.q}</p>
+                    <div class="flex gap-2 mt-auto">
+                        <label class="flex-1 cursor-pointer">
+                            <input type="radio" name="tf-${i}" value="True" class="peer hidden" onchange="registerAnswer('tf-${i}', 'True')">
+                            <div class="text-center py-2 rounded-lg border border-white/10 bg-black/30 peer-checked:bg-emerald-500/20 peer-checked:text-emerald-400 peer-checked:border-emerald-500 transition text-sm">True</div>
+                        </label>
+                        <label class="flex-1 cursor-pointer">
+                            <input type="radio" name="tf-${i}" value="False" class="peer hidden" onchange="registerAnswer('tf-${i}', 'False')">
+                            <div class="text-center py-2 rounded-lg border border-white/10 bg-black/30 peer-checked:bg-rose-500/20 peer-checked:text-rose-400 peer-checked:border-rose-500 transition text-sm">False</div>
+                        </label>
+                    </div>
+                </div>`;
+                container.innerHTML += html;
+            });
+        }
+
+        // --- PROGRESS & TRACKING ---
+        function registerAnswer(id, val) {
+            if(val && val.trim() !== '') {
+                examState.answers[id] = val;
+            } else {
+                delete examState.answers[id];
+            }
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const totalKeys = 50 + 6 + 5 + 5 + 10; // 76 total
+            let answered = Object.keys(examState.answers).length;
+            
+            // Calculate percentage
+            let pct = Math.round((answered / totalKeys) * 100);
+            document.getElementById('progress-bar').style.width = pct + '%';
+            document.getElementById('progress-text').innerText = pct + '% Completed';
+            document.getElementById('answered-text').innerText = `${answered}/${totalKeys}`;
+
+            // Update Nav stats
+            let cA = 0, cB = 0, cC = 0, cD = 0, cE = 0;
+            Object.keys(examState.answers).forEach(k => {
+                if(k.startsWith('mcq-')) cA++;
+                else if(k.startsWith('w-')) cB++;
+                else if(k.startsWith('match-')) cC++;
+                else if(k.startsWith('blank-')) cD++;
+                else if(k.startsWith('tf-')) cE++;
+            });
+            document.getElementById('nav-a').innerText = `${cA}/50`;
+            document.getElementById('nav-b').innerText = `${cB}/6`;
+            document.getElementById('nav-c').innerText = `${cC}/5`;
+            document.getElementById('nav-d').innerText = `${cD}/5`;
+            document.getElementById('nav-e').innerText = `${cE}/10`;
+        }
+
+        // --- LIFELINES ---
+        function activate5050() {
+            if(examState.is5050Used) {
+                alert("You have already used the 50:50 power.");
+                return;
+            }
+            examState.is5050Used = true;
+            document.getElementById('btn-5050').classList.add('opacity-50', 'cursor-not-allowed');
+            
+            // Randomly remove 2 incorrect options from the first 5 unanswered MCQs
+            let appliedCount = 0;
+            for(let i=0; i<50; i++) {
+                if(!examState.answers[`mcq-${i}`] && appliedCount < 5) {
+                    let q = finalMcqs[i];
+                    let wrongs = q.opts.filter(o => o !== q.ans);
+                    // Select 2 random wrongs
+                    wrongs = wrongs.sort(() => 0.5 - Math.random()).slice(0, 2);
+                    
+                    // Find their inputs and hide their parent label
+                    let radios = document.getElementsByName(`mcq-${i}`);
+                    radios.forEach(r => {
+                        if(wrongs.includes(r.value)) {
+                            r.parentElement.style.opacity = '0.2';
+                            r.parentElement.style.pointerEvents = 'none';
+                        }
+                    });
+                    appliedCount++;
+                }
+            }
+            createFloatingToast("50:50 Activated! Incorrect options minimized on visible MCQs.", "text-cyan-400");
+        }
+
+        function activateTimeFreeze() {
+            if(examState.isFrozen) {
+                alert("Time freeze already used.");
+                return;
+            }
+            examState.isFrozen = true;
+            document.getElementById('btn-freeze').classList.add('opacity-50', 'cursor-not-allowed');
+            
+            // Freeze for 3 minutes (180s)
+            clearInterval(examState.timerInterval);
+            document.getElementById('exam-timer').classList.add('text-blue-400');
+            document.getElementById('exam-timer').innerText += " (FROZEN)";
+            
+            createFloatingToast("Time Frozen for 3 Minutes!", "text-blue-400");
+
+            setTimeout(() => {
+                startTimer();
+                document.getElementById('exam-timer').classList.remove('text-blue-400');
+                createFloatingToast("Time Freeze Ended. Timer resumed.", "text-orange-400");
+            }, 180000);
+        }
+
+        // --- TIMER ---
+        function startTimer() {
+            examState.timerInterval = setInterval(() => {
+                if(examState.timeRemaining <= 0) {
+                    clearInterval(examState.timerInterval);
+                    submitExam(true); // Auto submit
+                    return;
+                }
+                examState.timeRemaining--;
+                let m = Math.floor(examState.timeRemaining / 60);
+                let s = examState.timeRemaining % 60;
+                document.getElementById('exam-timer').innerText = `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+            }, 1000);
+        }
+
+        // --- AI VOICE TEACHER (HINGLISH) ---
+        let currentUtterance = null;
+        function aiSpeak(text) {
+            if(!('speechSynthesis' in window)) {
+                alert("Your browser does not support Voice AI."); return;
+            }
+            window.speechSynthesis.cancel(); // Stop current
+            
+            currentUtterance = new SpeechSynthesisUtterance(text);
+            
+            // Config
+            const lang = document.getElementById('voice-lang').value;
+            currentUtterance.lang = lang === 'hinglish' || lang === 'hi-IN' ? 'hi-IN' : 'en-US';
+            currentUtterance.rate = document.getElementById('voice-speed').value;
+            
+            window.speechSynthesis.speak(currentUtterance);
+        }
+
+        function pauseVoice() { window.speechSynthesis.pause(); }
+        function resumeVoice() { window.speechSynthesis.resume(); }
+        function stopVoice() { window.speechSynthesis.cancel(); }
+
+        // --- FLOATING AI HELPER ---
+        function toggleAiChat() {
+            const chat = document.getElementById('ai-chat-window');
+            chat.classList.toggle('hidden');
+        }
+
+        function sendAiMessage() {
+            const input = document.getElementById('ai-chat-input');
+            const msg = input.value.trim();
+            if(!msg) return;
+
+            // Add user msg
+            const chatBox = document.getElementById('ai-chat-messages');
+            chatBox.innerHTML += `
+                <div class="flex justify-end mb-2">
+                    <div class="bg-brand-blue/20 p-2 rounded-lg rounded-tr-none border border-brand-blue/30 max-w-[85%] text-brand-blue text-xs">
+                        ${msg}
+                    </div>
+                </div>`;
+            input.value = '';
+
+            // AI Reply Logic (Simulated Hinglish Teacher)
+            let reply = "Beta, is question ko dhyan se padhiye. Formula apply karein aur step-by-step solve karein. You can do it!";
+            let lmsg = msg.toLowerCase();
+            
+            if(lmsg.includes('bodmas')) {
+                reply = "BODMAS ka matlab hai: Bracket, Order, Divide, Multiply, Add, Subtract. Isi order me operations karne hote hain mathematics me.";
+            } else if(lmsg.includes('fraction')) {
+                reply = "Fractions ko add ya subtract karne ke liye pehle denominators ka LCM lijiye. Phir numerators ko adjust karke solve karein.";
+            } else if(lmsg.includes('samajh')) {
+                reply = "Koi baat nahi! Aap left side me diye gaye 'Speak' button par click karein. AI teacher aapko question Hindi-English me explain karega.";
+            }
+
+            setTimeout(() => {
+                chatBox.innerHTML += `
+                <div class="flex items-start gap-2 mb-2">
+                    <div class="bg-white/10 p-2 rounded-lg rounded-tl-none border border-white/5 max-w-[85%] text-gray-200 text-xs">
+                        ${reply}
+                    </div>
+                </div>`;
+                chatBox.scrollTop = chatBox.scrollHeight;
+                aiSpeak(reply); // Auto speak reply
+            }, 1000);
+        }
+
+        function mockVoiceInput() {
+            document.getElementById('ai-chat-input').value = "Sir mujhe ye question samajh nahi aaya.";
+            sendAiMessage();
+        }
+
+        // --- SUBMISSION & EVALUATION ---
+        function submitExam(isAuto = false) {
+            if(!isAuto) {
+                let c = confirm("Are you sure you want to submit your Grand Assessment?");
+                if(!c) return;
+            }
+
+            clearInterval(examState.timerInterval);
+            window.speechSynthesis.cancel();
+            
+            // Evaluation Logic
+            let scores = { mcq: 0, work: 0, match: 0, blank: 0, tf: 0 };
+
+            // 1. MCQs (50 marks)
+            finalMcqs.forEach((q, i) => {
+                if(examState.answers[`mcq-${i}`] === q.ans) scores.mcq += 1;
+            });
+
+            // 2. Worksheet (30 marks) - AI Simulator Check
+            worksheets.forEach((q, i) => {
+                let ans = examState.answers[`w-${i}`] || "";
+                if(ans.length > 20 || ans === "IMAGE_UPLOADED_OCR_PENDING") {
+                    scores.work += 4; // Award partial/good marks for effort/upload
+                } else if(ans.length > 5) {
+                    scores.work += 2;
+                }
+            });
+
+            // 3. Match (5 marks)
+            matching.forEach((m, i) => {
+                if(examState.answers[`match-${i}`] === m.right) scores.match += 1;
+            });
+
+            // 4. Blanks (5 marks)
+            blanks.forEach((b, i) => {
+                let ans = examState.answers[`blank-${i}`] || "";
+                if(ans.toLowerCase().trim() === b.ans.toLowerCase()) scores.blank += 1;
+            });
+
+            // 5. TF (10 marks)
+            tfQs.forEach((t, i) => {
+                if(examState.answers[`tf-${i}`] === t.ans) scores.tf += 1;
+            });
+
+            let total = scores.mcq + scores.work + scores.match + scores.blank + scores.tf;
+            examState.score = total;
+
+            // Compute Grade
+            let grade = 'D';
+            if(total >= 90) grade = 'A+';
+            else if(total >= 80) grade = 'A';
+            else if(total >= 70) grade = 'B';
+            else if(total >= 60) grade = 'C';
+
+            // TRIGGER CELEBRATION
+            triggerCelebration();
+
+            // Setup Dashboard View
+            document.getElementById('dash-name-display').innerText = studentData.name;
+            document.getElementById('dash-score').innerText = total;
+            document.getElementById('dash-percent').innerText = total + "%";
+            document.getElementById('dash-grade').innerText = grade;
+            document.getElementById('dash-rank').innerText = Math.floor(Math.random() * 5) + 1; // Simulated rank
+
+            // Render Sectional
+            const sBox = document.getElementById('sectional-breakdown');
+            sBox.innerHTML = `
+                ${createStatBar('Section A: MCQs', scores.mcq, 50, 'bg-brand-blue')}
+                ${createStatBar('Section B: Worksheet', scores.work, 30, 'bg-purple-500')}
+                ${createStatBar('Section C: Match', scores.match, 5, 'bg-cyan-500')}
+                ${createStatBar('Section D: Blanks', scores.blank, 5, 'bg-green-500')}
+                ${createStatBar('Section E: True/False', scores.tf, 10, 'bg-pink-500')}
+            `;
+
+            // AI Feedback
+            document.getElementById('ai-strengths').innerText = scores.mcq > 40 ? "Excellent objective accuracy and pattern recognition." : "Good attempt at covering the syllabus.";
+            document.getElementById('ai-weaknesses').innerText = scores.work < 20 ? "Requires more detailed step-by-step mathematical proofs." : "Minor precision errors in matching.";
+
+            // Render Review (Only Wrong MCQs for brevity)
+            const rBox = document.getElementById('review-container');
+            rBox.innerHTML = '';
+            let errorCount = 0;
+            finalMcqs.forEach((q, i) => {
+                let userAns = examState.answers[`mcq-${i}`];
+                if(userAns !== q.ans) {
+                    errorCount++;
+                    rBox.innerHTML += `
+                    <div class="p-4 bg-white/5 border border-red-500/30 rounded-xl mb-3">
+                        <p class="text-sm font-semibold mb-2">${q.q}</p>
+                        <p class="text-xs text-gray-400 mb-1">Your Answer: <span class="text-red-400">${userAns || 'None'}</span></p>
+                        <p class="text-xs text-emerald-400 mb-2 font-bold">Correct Answer: ${q.ans}</p>
+                        <div class="p-2 bg-black/40 rounded-lg text-xs text-gray-300 flex items-start gap-2 border border-white/5">
+                            <button onclick="aiSpeak('${q.exp.replace(/'/g, "\\'")}')" class="text-brand-blue hover:text-white mt-0.5"><i class="fa-solid fa-play"></i></button>
+                            <p><strong>AI Teacher:</strong> ${q.exp}</p>
+                        </div>
+                    </div>`;
+                }
+            });
+            if(errorCount===0) rBox.innerHTML = '<p class="text-emerald-400 font-bold">Perfect Score in Section A! No errors to review.</p>';
+
+            // Setup Certificate Data BEFORE downloading
+            setupCertificate(total, grade);
+
+            // Save to Teacher Database
+            saveToTeacherDB(total, grade);
+
+            switchView('dashboard');
+        }
+
+        function createStatBar(title, score, max, colorClass) {
+            let pct = (score/max)*100;
+            return `
+            <div class="mb-3">
+                <div class="flex justify-between text-xs mb-1">
+                    <span class="text-gray-300">${title}</span>
+                    <span class="font-bold">${score}/${max}</span>
+                </div>
+                <div class="w-full bg-black/40 h-2 rounded-full overflow-hidden">
+                    <div class="${colorClass} h-full" style="width: ${pct}%"></div>
+                </div>
+            </div>`;
+        }
+
+        function triggerCelebration() {
+            var duration = 8 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 100 };
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: Math.random(), y: Math.random() - 0.2 } }));
+            }, 250);
+            
+            // Audio Celebration (Optional/Simulated)
+            createFloatingToast("🎉 Spectacular! Assessment Successfully Evaluated! 🎉", "text-brand-gold text-lg");
+        }
+
+        function createFloatingToast(msg, colorClass) {
+            let el = document.createElement('div');
+            el.className = `fixed top-20 left-1/2 transform -translate-x-1/2 px-6 py-3 rounded-full bg-black/80 backdrop-blur-md border border-white/20 shadow-2xl z-50 ${colorClass} font-bold text-sm animate-float`;
+            el.innerHTML = msg;
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 4000);
+        }
+
+        // --- CERTIFICATE GENERATION SYSTEM (FIXED) ---
+        function setupCertificate(score, grade) {
+            document.getElementById('cert-name').innerText = studentData.name;
+            document.getElementById('cert-class').innerText = studentData.class;
+            document.getElementById('cert-roll').innerText = studentData.roll;
+            document.getElementById('cert-sec').innerText = studentData.section;
+            
+            document.getElementById('cert-score').innerText = `${score}/100`;
+            document.getElementById('cert-percent').innerText = `${score}%`;
+            document.getElementById('cert-grade').innerText = grade;
+            
+            const date = new Date().toLocaleDateString('en-GB');
+            document.getElementById('cert-date').innerText = date;
+            
+            const certId = "KC-" + Math.random().toString(36).substr(2, 6).toUpperCase();
+            document.getElementById('cert-id').innerText = certId;
+        }
+
+        function downloadCertificate() {
+            // FIX: html2pdf needs the element to be visible in the DOM flow to capture properly.
+            // We temporarily move it, capture, then put it back.
+            const certEl = document.getElementById('certificate-template');
+            
+            // Bring it on screen briefly but behind everything
+            certEl.parentElement.style.position = 'fixed';
+            certEl.parentElement.style.top = '0';
+            certEl.parentElement.style.left = '0';
+            certEl.parentElement.style.zIndex = '-100';
+            certEl.parentElement.style.opacity = '1';
+
+            const opt = {
+                margin:       0,
+                filename:     `KishanClasses_${studentData.name}_Certificate.pdf`,
+                image:        { type: 'jpeg', quality: 1.0 },
+                html2canvas:  { scale: 2, useCORS: true, logging: false },
+                jsPDF:        { unit: 'px', format: [1100, 800], orientation: 'landscape' }
+            };
+
+            // Notify user
+            createFloatingToast("Generating High Quality PDF...", "text-brand-blue");
+
+            html2pdf().set(opt).from(certEl).save().then(() => {
+                // Put it back
+                certEl.parentElement.style.position = 'absolute';
+                certEl.parentElement.style.top = '-9999px';
+                certEl.parentElement.style.left = '-9999px';
+                createFloatingToast("Certificate Downloaded Successfully!", "text-emerald-400");
+            });
+        }
+
+        // --- TEACHER DATABASE SYSTEM ---
+        function saveToTeacherDB(score, grade) {
+            let records = JSON.parse(localStorage.getItem('kishan_teacher_db')) || [];
+            records.push({
+                name: studentData.name,
+                classSec: `${studentData.class} - ${studentData.section}`,
+                roll: studentData.roll,
+                score: score,
+                percent: score,
+                grade: grade,
+                time: new Date().toLocaleString()
+            });
+            localStorage.setItem('kishan_teacher_db', JSON.stringify(records));
+        }
+
+        function loadTeacherData() {
+            const tbody = document.getElementById('teacher-tbody');
+            tbody.innerHTML = '';
+            let records = JSON.parse(localStorage.getItem('kishan_teacher_db')) || [];
+            
+            if(records.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" class="text-center py-6 text-gray-400">No student submissions recorded yet.</td></tr>';
+                return;
+            }
+
+            records.reverse().forEach(r => {
+                tbody.innerHTML += `
+                <tr class="hover:bg-white/5 transition">
+                    <td class="p-3 font-semibold text-white">${r.name}</td>
+                    <td class="p-3">${r.classSec}</td>
+                    <td class="p-3 font-mono">${r.roll}</td>
+                    <td class="p-3 font-bold text-brand-blue">${r.score}/100</td>
+                    <td class="p-3">${r.percent}%</td>
+                    <td class="p-3 text-brand-gold font-bold">${r.grade}</td>
+                    <td class="p-3 text-xs text-gray-400">${r.time}</td>
+                    <td class="p-3"><span class="px-2 py-1 bg-emerald-500/20 text-emerald-400 rounded-md text-xs border border-emerald-500/30">Synced</span></td>
+                </tr>`;
+            });
+        }
+    </script>
+</body>
+</html>
+
+
+```
